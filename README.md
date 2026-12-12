@@ -8,7 +8,7 @@ Open `index.html` in a browser. An internet connection is needed to retrieve the
 
 ## Publish
 
-GitHub Actions deploys the site to GitHub Pages when changes are pushed to `currency_converter_feature`. After the first successful deployment, visit:
+Enable GitHub Pages once in the repository settings: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow deploys the site when changes are pushed to `currency_converter_feature`. After a successful deployment, visit:
 
 https://the-psycho-coder.github.io/Currency_Converter/
 
