@@ -1,63 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currency Converter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="A simple, reliable currency converter with clear exchange rates and recent-rate fallback.">
+    <title>Ratewise — Currency converter</title>
+    <link rel="preconnect" href="https://open.er-api.com">
+    <link rel="preconnect" href="https://api.frankfurter.dev">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
-     integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" 
-     crossorigin="anonymous" referrerpolicy="no-referrer"
-    />
-
 </head>
-
 <body>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Ratewise home">
+                <span class="brand-mark" aria-hidden="true">R</span>
+                <span>ratewise</span>
+            </a>
+            <span class="topbar-note"><span class="live-dot" aria-hidden="true"></span> Simple, everyday exchange rates</span>
+        </header>
 
-    <div class="container">
-        <h2>Currency Converter</h2>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">THE WORLD, IN YOUR CURRENCY</p>
+            <h1 id="page-title">Know what your money<br class="desktop-break"> is worth.</h1>
+            <p class="intro-copy">Quick, clear currency conversions with the latest available exchange rates.</p>
+        </section>
 
-        <form>
-
-            <div class="amount">
-                <p>Enter Amount</p>
-                <input value=1 type="text">
-            </div>
-
-            <div class="dropdown">
-
-                <div class="from">
-                    <p>From</p>
-                    <div class="select-container">
-                        <img src="https://flagsapi.com/US/flat/64.png" />
-                        <select name="from">
-                            <option value="USD" selected>USD</option>
-                        </select>
-                    </div>
+        <section class="converter-card" aria-label="Currency converter">
+            <form id="converterForm" novalidate>
+                <div class="field-heading">
+                    <label for="amount">You send</label>
+                    <span class="field-hint">Amount</span>
                 </div>
-                
-                <i class="fa-solid fa-arrow-right-arrow-left"></i>        <!--Font Awesome Library-->
-
-                <div class="to">
-                    <p>To</p>
-                    <div class="select-container">
-                        <img src="https://flagsapi.com/IN/flat/64.png" />
-                        <select name="to">
-                            <option value="INR" selected>INR</option>
-                        </select>
-                    </div>
+                <div class="amount-field">
+                    <span class="amount-symbol" id="fromSymbol" aria-hidden="true">$</span>
+                    <input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="any" value="100" autocomplete="off" aria-describedby="formMessage">
                 </div>
 
+                <div class="currency-row">
+                    <label class="currency-field" for="fromCurrency">
+                        <span class="field-heading">From</span>
+                        <span class="currency-select-wrap">
+                            <span class="currency-monogram" id="fromMonogram" aria-hidden="true">US</span>
+                            <select id="fromCurrency" name="from" aria-label="Convert from"></select>
+                            <span class="select-chevron" aria-hidden="true"></span>
+                        </span>
+                    </label>
+
+                    <button class="swap-button" id="swapButton" type="button" aria-label="Swap currencies" title="Swap currencies">
+                        <span aria-hidden="true">⇄</span>
+                    </button>
+
+                    <label class="currency-field" for="toCurrency">
+                        <span class="field-heading">To</span>
+                        <span class="currency-select-wrap">
+                            <span class="currency-monogram" id="toMonogram" aria-hidden="true">IN</span>
+                            <select id="toCurrency" name="to" aria-label="Convert to"></select>
+                            <span class="select-chevron" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="quick-amounts" aria-label="Quick amount">
+                    <span>Try</span>
+                    <button type="button" data-amount="100">100</button>
+                    <button type="button" data-amount="500">500</button>
+                    <button type="button" data-amount="1000">1,000</button>
+                </div>
+
+                <button class="convert-button" id="convertButton" type="submit">
+                    <span>Convert currency</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+                <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="result-panel" aria-live="polite">
+                <div class="result-heading">
+                    <span class="result-label">YOU RECEIVE</span>
+                    <span class="rate-badge" id="rateBadge"><span class="live-dot" aria-hidden="true"></span> Getting rate</span>
+                </div>
+                <output class="result-value" id="resultValue" for="amount">—</output>
+                <p class="result-caption" id="resultCaption">Your converted amount will appear here.</p>
+                <div class="rate-divider"></div>
+                <p class="exchange-rate" id="exchangeRate">1 USD = — INR</p>
+                <p class="updated-at" id="updatedAt">Rates are indicative and may differ from your provider.</p>
             </div>
+        </section>
 
-            <div class="mssg"> 1USD = 84INR</div>
-            <button>Get Exchange Rate</button>
-
-        </form>
-    </div>
+        <footer class="page-footer">
+            <span>Rates are for reference only.</span>
+            <span>Free to use · No sign-up needed</span>
+        </footer>
+    </main>
     <script src="country_codes.js"></script>
     <script src="app.js"></script>
-
 </body>
-
 </html>
